@@ -1,0 +1,43 @@
+# Publish only project source files and selected root metadata.
+# Everything else stays local unless explicitly allowed below.
+*
+
+# Root documentation and project configuration.
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/LICENSE.*
+!/LICENCE
+!/LICENCE.*
+!/COPYING
+!/pyproject.toml
+!/.python-version
+!/requirements*.txt
+!/uv.lock
+!/poetry.lock
+
+# Python sources, including retained legacy variants under Src/Atlas/old/.
+!/Src/
+!/Src/**/
+!/Src/**/*.py
+!/Src/**/*.pyi
+
+# Keep generated files and local environments excluded inside source trees.
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+**/venv/
+**/.idea/
+**/.vscode/
+**/Runs/
+**/Logs/
+**/Results/
+**/Results-rp/
+**/Models-rp/
+
+# Do not ignore Models/ globally: Src/Models/ contains shared source code.
+# Root Models/, bin/, lib/, checkpoints, datasets, archives, and file listings
+# are already excluded by the default rule.
